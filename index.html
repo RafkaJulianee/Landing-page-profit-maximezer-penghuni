@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Maximizer Penghuni: Perpanjangan Sewa, Pindah Tipe Kamar &amp; Ajak Teman | KosinAja</title>
+    <meta name="description" content="Program kemudahan perpanjangan kontrak sewa jangka panjang, pindah atau naik tipe kamar di kos yang sama, serta ajak teman kuliah dan rekan kerja. 100% gratis akses website bagi penghuni kos.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #FAF6F0;
+            --bg-surface: #FFFFFF;
+            --bg-plaster: #F2EAE0;
+            --bg-courtyard: #E6F0EB;
+            --text-primary: #1F1A17;
+            --text-secondary: #4F433B;
+            --brand-green: #1E4635;
+            --brand-green-contrast: #FFFFFF;
+            --accent-cta: #B84324;
+            --accent-cta-hover: #99351A;
+            --accent-cta-text: #FFFFFF;
+            --accent-text: #99351A;
+            --border-subtle: #D6C9B8;
+            --border-strong: #78695B;
+            --focus-ring: #1E4635;
+            --status-warn-bg: #FBEAD1;
+            --status-warn-text: #6E3B08;
+            --status-err-bg: #FDE8E5;
+            --status-err-text: #8C2318;
+            --shadow-elevated: 0 10px 28px rgba(31, 26, 23, 0.08);
+            --radius-tag: 6px;
+            --radius-card: 12px;
+            --radius-panel: 16px;
+        }
+
+        html[data-theme="dark"] {
+            --bg-canvas: #171412;
+            --bg-surface: #221D1A;
+            --bg-plaster: #2C2521;
+            --bg-courtyard: #1C3128;
+            --text-primary: #F5EFE8;
+            --text-secondary: #CFC3B6;
+            --brand-green: #8CD1AF;
+            --brand-green-contrast: #171412;
+            --accent-cta: #E86F4B;
+            --accent-cta-hover: #F08565;
+            --accent-cta-text: #171412;
+            --accent-text: #F08565;
+            --border-subtle: #3D342E;
+            --border-strong: #9E8E80;
+            --focus-ring: #8CD1AF;
+            --status-warn-bg: #3A2612;
+            --status-warn-text: #FCD9A8;
+            --status-err-bg: #3B1815;
+            --status-err-text: #FCA599;
+            --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.42);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 1rem;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            line-height: 1.2;
+            margin-top: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        p {
+            margin-top: 0;
+        }
+
+        /* Base pointer affordance set once across all interactive controls (R-39) */
+        a[href],
+        button:not(:disabled),
+        summary,
+        select:not(:disabled),
+        label[for],
+        label.purpose-radio-card,
+        input[type="checkbox"]:not(:disabled),
+        input[type="radio"]:not(:disabled),
+        [role="tab"]:not([aria-disabled="true"]) {
+            cursor: pointer;
+        }
+
+        button:disabled,
+        input:disabled,
+        select:disabled,
+        [aria-disabled="true"] {
+            cursor: not-allowed;
+            background-color: var(--bg-plaster) !important;
+            color: var(--text-secondary) !important;
+            border: 1.5px dashed var(--border-strong) !important;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 3px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            font: inherit;
+            color: var(--text-primary);
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            padding: 0.65rem 0.85rem;
+            min-height: 44px;
+            width: 100%;
+            scroll-margin-bottom: 150px;
+        }
+
+        input[type="text"]:hover,
+        textarea:hover,
+        select:hover {
+            border-color: var(--text-primary);
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -100px;
+            background: var(--brand-green);
+            color: var(--brand-green-contrast);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-tag);
+            font-weight: 700;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 1.15rem;
+        }
+
+        /* Compact sticky header aligned with KosinAja family */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--bg-canvas);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-height: 68px;
+        }
+
+        .brand-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .wordmark {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.3rem;
+        }
+
+        .wordmark:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .free-plaque {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+            border: 1px solid var(--brand-green);
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.55rem 0.7rem;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: var(--radius-tag);
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-plaster);
+        }
+
+        .nav-link:active {
+            transform: translateY(1px);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 46px;
+            padding: 0.65rem 1.15rem;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: var(--radius-tag);
+            border: 1.5px solid transparent;
+            text-align: center;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .btn,
+            .theme-btn,
+            .menu-toggle,
+            .duration-btn,
+            .room-tab,
+            .state-chip {
+                transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+            }
+        }
+
+        .btn:active:not(:disabled):not([aria-disabled="true"]) {
+            transform: translateY(1.5px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-cta);
+            color: var(--accent-cta-text);
+            border-color: var(--accent-cta);
+        }
+
+        .btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--accent-cta-hover);
+            border-color: var(--accent-cta-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--bg-plaster);
+            border-color: var(--text-primary);
+        }
+
+        .btn-courtyard {
+            background-color: var(--brand-green);
+            color: var(--brand-green-contrast);
+            border-color: var(--brand-green);
+        }
+
+        .btn-courtyard:hover:not(:disabled):not([aria-disabled="true"]) {
+            opacity: 0.92;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .theme-btn,
+        .menu-toggle {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.45rem 0.75rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .theme-btn:hover,
+        .menu-toggle:hover {
+            background-color: var(--bg-plaster);
+            border-color: var(--text-primary);
+        }
+
+        .theme-btn:active,
+        .menu-toggle:active {
+            transform: translateY(1px);
+        }
+
+        .header-cta-desktop {
+            display: none;
+        }
+
+        .mobile-sheet {
+            display: none;
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-strong);
+            padding: 1rem 1.15rem 1.25rem;
+        }
+
+        .mobile-sheet.is-open {
+            display: block;
+        }
+
+        .mobile-sheet-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-sheet-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.7rem 0.85rem;
+            min-height: 44px;
+            border-radius: var(--radius-tag);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-sheet-links a:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        /* Shared plaques & labels */
+        .section-kicker {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--accent-text);
+            margin-bottom: 0.6rem;
+        }
+
+        .step-plaque {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-plaster);
+            border: 1.5px solid var(--border-strong);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .gratis-stamp {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.24rem 0.6rem;
+            border-radius: var(--radius-tag);
+            font-size: 0.78rem;
+            font-weight: 700;
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+            border: 1px solid var(--brand-green);
+        }
+
+        .sim-honest-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.18rem 0.5rem;
+            border-radius: var(--radius-tag);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-canvas);
+            color: var(--text-secondary);
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-heading {
+            font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+            margin-bottom: 0.75rem;
+        }
+
+        /* SECTION 1: Warm Split Hero + 4-Benefit Stay Map */
+        .hero-section {
+            padding: 2.25rem 0 3rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .hero-title {
+            font-size: clamp(1.85rem, 3.9vw, 2.85rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-lead {
+            font-size: clamp(1rem, 1.35vw, 1.08rem);
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            max-width: 60ch;
+        }
+
+        .hero-free-banner {
+            padding: 0.9rem 1.05rem;
+            background-color: var(--bg-courtyard);
+            border: 1.5px solid var(--brand-green);
+            border-radius: var(--radius-card);
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            max-width: 60ch;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .stay-map-card {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-top: 5px solid var(--brand-green);
+            border-radius: var(--radius-panel);
+            box-shadow: var(--shadow-elevated);
+            overflow: hidden;
+        }
+
+        .stay-map-head {
+            padding: 1.15rem 1.25rem;
+            background-color: var(--bg-plaster);
+            border-bottom: 1.5px solid var(--border-strong);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .stay-map-head h2 {
+            font-size: 1.15rem;
+            margin: 0;
+        }
+
+        .stay-map-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .stay-map-item {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stay-map-item:last-child {
+            border-bottom: none;
+        }
+
+        .stay-map-link {
+            display: grid;
+            grid-template-columns: 2rem 1fr;
+            gap: 0.75rem;
+            align-items: start;
+            padding: 0.95rem 1.25rem;
+            min-height: 58px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .stay-map-link:hover {
+            background-color: var(--bg-canvas);
+        }
+
+        .stay-map-num {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: var(--brand-green);
+        }
+
+        .stay-map-title {
+            display: block;
+            font-weight: 700;
+            font-size: 0.94rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .stay-map-sub {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* SECTION 2: Point 1 - Contract Renewal Interactive Simulator */
+        .renewal-section {
+            padding: 3.25rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .renewal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .benefit-points {
+            list-style: none;
+            padding: 0;
+            margin: 1.2rem 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .benefit-points li {
+            padding: 0.85rem 1rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            font-size: 0.93rem;
+        }
+
+        .renewal-simulator {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            padding: 1.35rem 1.25rem;
+        }
+
+        .duration-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin: 0.9rem 0 1rem;
+        }
+
+        .duration-btn {
+            flex: 1 1 135px;
+            min-height: 44px;
+            padding: 0.55rem 0.9rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: var(--radius-tag);
+            border: 1.5px solid var(--border-strong);
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+        }
+
+        .duration-btn[aria-pressed="true"] {
+            background-color: var(--brand-green);
+            color: var(--brand-green-contrast);
+            border-color: var(--brand-green);
+        }
+
+        .contract-sheet {
+            padding: 1.1rem;
+            border-radius: var(--radius-card);
+            background-color: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            margin-bottom: 1rem;
+        }
+
+        .status-chip {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.58rem;
+            border-radius: var(--radius-tag);
+            border: 1px solid currentColor;
+            margin-bottom: 0.65rem;
+        }
+
+        .chip-reminder {
+            background-color: var(--status-warn-bg);
+            color: var(--status-warn-text);
+        }
+
+        .chip-confirmed {
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+        }
+
+        /* SECTION 3: Point 2 - Same-Building Room Move Catalog Board (with 4 UI States) */
+        .upgrade-section {
+            padding: 3.5rem 0;
+            background-color: var(--bg-plaster);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .catalog-board {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .catalog-board-top {
+            padding: 1rem 1.15rem;
+            background-color: var(--bg-canvas);
+            border-bottom: 1.5px solid var(--border-strong);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .state-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .state-chip {
+            min-height: 44px;
+            padding: 0.4rem 0.75rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: var(--radius-tag);
+            border: 1.5px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+        .state-chip:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        .state-chip[aria-pressed="true"] {
+            background-color: var(--text-primary);
+            color: var(--bg-surface);
+            border-color: var(--text-primary);
+        }
+
+        .catalog-board-body {
+            padding: 1.25rem 1.15rem;
+        }
+
+        .room-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .room-tab {
+            min-height: 44px;
+            padding: 0.55rem 0.95rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: var(--radius-tag);
+            border: 1.5px solid var(--border-strong);
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+        }
+
+        .room-tab[aria-selected="true"] {
+            background-color: var(--brand-green);
+            color: var(--brand-green-contrast);
+            border-color: var(--brand-green);
+        }
+
+        .room-panel[hidden] {
+            display: none;
+        }
+
+        .room-detail-card {
+            background-color: var(--bg-canvas);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 1.2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .ui-state-panel {
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 1.35rem 1.15rem;
+            background-color: var(--bg-canvas);
+        }
+
+        .ui-state-panel h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .ui-state-panel p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* SECTION 4: Point 3 - Referral Flow + Copy Invite Message */
+        .referral-section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .referral-flow {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+            margin: 1.5rem 0;
+        }
+
+        .referral-stage {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 1.25rem;
+        }
+
+        .referral-stage-highlight {
+            background-color: var(--bg-courtyard);
+            border-color: var(--brand-green);
+            border-width: 2px;
+        }
+
+        .stage-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-text);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .referral-stage h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .referral-stage p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .share-box {
+            background-color: var(--bg-plaster);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .share-sample-text {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-tag);
+            padding: 0.85rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin: 0.5rem 0 0;
+        }
+
+        /* SECTION 5: Point 4 & Penutup - Service Certainty & 100% Free Commitment */
+        .certainty-section {
+            padding: 3.5rem 0;
+            background-color: var(--bg-courtyard);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .certainty-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .certainty-ledger {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            padding: 0.5rem 1.25rem;
+        }
+
+        .certainty-row {
+            display: grid;
+            grid-template-columns: 2.3rem 1fr;
+            gap: 0.85rem;
+            padding: 1.15rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .certainty-row:last-child {
+            border-bottom: none;
+        }
+
+        .certainty-num {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brand-green);
+        }
+
+        .certainty-row h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .certainty-row p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .closing-commitment {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--brand-green);
+            border-radius: var(--radius-panel);
+            padding: 1.5rem 1.35rem;
+        }
+
+        .closing-big-badge {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            color: var(--brand-green);
+            display: block;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* SECTION 6: Interactive Tenant Stay Plan Composer */
+        .composer-section {
+            padding: 3.5rem 0 4rem;
+            background-color: var(--bg-plaster);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .composer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: start;
+            margin-top: 1.5rem;
+        }
+
+        .composer-form-card {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            padding: 1.4rem 1.25rem;
+        }
+
+        .purpose-fieldset {
+            border: none;
+            padding: 0;
+            margin: 0 0 1.25rem;
+        }
+
+        .purpose-fieldset legend {
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .purpose-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .purpose-radio-card {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.7rem 0.9rem;
+            min-height: 46px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-canvas);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .purpose-radio-card:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        .purpose-radio-card.is-selected {
+            background-color: var(--bg-courtyard);
+            border-color: var(--brand-green);
+            border-width: 2px;
+        }
+
+        .purpose-radio-card input[type="radio"] {
+            width: 1.15rem;
+            height: 1.15rem;
+            margin: 0;
+            accent-color: var(--brand-green);
+            flex-shrink: 0;
+        }
+
+        .field-group {
+            margin-bottom: 1rem;
+        }
+
+        .field-label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .composer-preview-card {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            box-shadow: var(--shadow-elevated);
+            overflow: hidden;
+        }
+
+        .preview-head {
+            padding: 1.2rem 1.35rem;
+            background-color: var(--bg-canvas);
+            border-bottom: 1.5px dashed var(--border-strong);
+        }
+
+        .preview-body {
+            padding: 1.35rem;
+        }
+
+        .message-preview-box {
+            padding: 1rem;
+            border-radius: var(--radius-card);
+            background-color: var(--bg-plaster);
+            border: 1px solid var(--border-strong);
+            font-size: 0.9rem;
+            white-space: pre-line;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Compact honest footer matching KosinAja family */
+        .site-footer {
+            padding: 2rem 0 2.5rem;
+            background-color: var(--bg-canvas);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem 1.1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Breakpoint State 2: Tablet & small laptop (640px to 1023px) */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.75rem;
+            }
+
+            .referral-flow {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .room-detail-card {
+                grid-template-columns: 1.35fr 0.65fr;
+            }
+
+            .share-box {
+                grid-template-columns: 1.4fr 0.6fr;
+            }
+
+            .footer-inner {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        /* Breakpoint State 3: Wide desktop (1024px and up) */
+        @media (min-width: 1024px) {
+            .desktop-nav {
+                display: flex;
+            }
+
+            .header-cta-desktop {
+                display: inline-flex;
+            }
+
+            .menu-toggle,
+            .mobile-sheet {
+                display: none !important;
+            }
+
+            .hero-section {
+                padding: 3.25rem 0 4rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1.08fr 0.92fr;
+                gap: 2.75rem;
+                align-items: center;
+            }
+
+            .renewal-grid {
+                grid-template-columns: 1.02fr 0.98fr;
+                gap: 2.5rem;
+            }
+
+            .certainty-layout {
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 2.25rem;
+            }
+
+            .composer-grid {
+                grid-template-columns: 1.08fr 0.92fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#konten-utama">Langsung ke isi halaman</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-group">
+                <a href="#beranda" class="wordmark">KosinAja</a>
+                <span class="free-plaque">Penghuni · 100% Gratis</span>
+            </div>
+
+            <nav class="desktop-nav" aria-label="Navigasi utama">
+                <a href="#perpanjangan" class="nav-link">Perpanjang Sewa</a>
+                <a href="#pindah-kamar" class="nav-link">Pindah Kamar</a>
+                <a href="#ajak-teman" class="nav-link">Ajak Teman</a>
+                <a href="#kepastian-layanan" class="nav-link">Kepastian Layanan</a>
+                <a href="#rencana-hunian" class="nav-link">Ajukan Rencana</a>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="theme-btn"
+                    aria-pressed="false"
+                    aria-label="Ubah ke mode malam"
+                >
+                    <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                    <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <span id="themeLabel">Malam</span>
+                </button>
+
+                <a href="#rencana-hunian" class="btn btn-primary header-cta-desktop">
+                    Siapkan Pengajuan
+                </a>
+
+                <button
+                    type="button"
+                    id="menuToggleBtn"
+                    class="menu-toggle"
+                    aria-expanded="false"
+                    aria-controls="menuMobile"
+                >
+                    <span>Menu</span>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="menuMobile" class="mobile-sheet" aria-label="Menu seluler">
+            <div class="mobile-sheet-links">
+                <a href="#perpanjangan" class="mobile-nav-item">1. Perpanjangan Kontrak Jangka Panjang</a>
+                <a href="#pindah-kamar" class="mobile-nav-item">2. Pindah atau Naik Tipe Kamar</a>
+                <a href="#ajak-teman" class="mobile-nav-item">3. Program Ajak Teman (Referral)</a>
+                <a href="#kepastian-layanan" class="mobile-nav-item">4. Kepastian Layanan Masa Tinggal</a>
+                <a href="#rencana-hunian" class="mobile-nav-item">Kirim Rencana Hunian</a>
+            </div>
+            <a
+                href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20penghuni%20kos%20aktif%20dan%20ingin%20bertanya%20mengenai%20perpanjangan%20sewa%20atau%20perpindahan%20tipe%20kamar."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-full"
+            >
+                Hubungi via WhatsApp
+            </a>
+        </nav>
+    </header>
+
+    <main id="konten-utama">
+        <!-- SECTION 1: Split Editorial Hero + 4-Benefit Active Resident Map -->
+        <section id="beranda" class="hero-section">
+            <div class="container hero-grid">
+                <div>
+                    <p class="section-kicker">Program Perpanjangan Sewa, Peningkatan Kenyamanan, dan Rekomendasi Penghuni Kos</p>
+                    <h1 class="hero-title">Tinggal Lebih Nyaman, Lanjut Kontrak Tanpa Repot, dan Bagikan Kos ke Teman</h1>
+                    <p class="hero-lead">
+                        Seluruh penggunaan Website Sistem Informasi Manajemen Kos sepenuhnya gratis bagi penghuni. Fokus utamanya adalah memberi pengalaman tinggal yang nyaman dan transparan agar Anda leluasa memperpanjang masa sewa, naik ke tipe kamar yang lebih sesuai, serta merekomendasikan kos kepada orang terdekat.
+                    </p>
+                    <div class="hero-free-banner">
+                        <strong>100% Gratis Akses Website:</strong> Anda tidak dikenakan biaya tambahan apa pun di luar uang sewa kamar untuk menikmati seluruh kemudahan pengelolaan masa tinggal ini.
+                    </div>
+
+                    <div class="hero-cta-row">
+                        <a href="#rencana-hunian" class="btn btn-primary">
+                            Ajukan Perpanjangan atau Pindah Kamar
+                        </a>
+                        <a href="#pindah-kamar" class="btn btn-secondary">
+                            Cek Cara Pindah Tipe Kamar
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="stay-map-card" aria-label="Empat kemudahan bagi penghuni kos aktif">
+                    <div class="stay-map-head">
+                        <h2>4 Kemudahan Penghuni Aktif</h2>
+                        <span class="gratis-stamp">Akses Gratis</span>
+                    </div>
+                    <ol class="stay-map-list tabular">
+                        <li class="stay-map-item">
+                            <a href="#perpanjangan" class="stay-map-link">
+                                <span class="stay-map-num">01</span>
+                                <span>
+                                    <span class="stay-map-title">Perpanjangan Kontrak Jangka Panjang</span>
+                                    <span class="stay-map-sub">Konfirmasi lanjut 6 bulan atau 1 tahun langsung dari notifikasi website</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="stay-map-item">
+                            <a href="#pindah-kamar" class="stay-map-link">
+                                <span class="stay-map-num">02</span>
+                                <span>
+                                    <span class="stay-map-title">Pindah atau Naik Tipe Kamar</span>
+                                    <span class="stay-map-sub">Pantau kamar kosong yang lebih luas di kos yang sama tanpa ribet</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="stay-map-item">
+                            <a href="#ajak-teman" class="stay-map-link">
+                                <span class="stay-map-num">03</span>
+                                <span>
+                                    <span class="stay-map-title">Program Ajak Teman (Referral)</span>
+                                    <span class="stay-map-sub">Bagikan info kos ke teman kuliah/kerja dan raih peluang potongan sewa</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="stay-map-item">
+                            <a href="#kepastian-layanan" class="stay-map-link">
+                                <span class="stay-map-num">04</span>
+                                <span>
+                                    <span class="stay-map-title">Kepastian Layanan Selama Tinggal</span>
+                                    <span class="stay-map-sub">Riwayat bayar akurat, pengingat tagihan, dan kepastian perbaikan</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ol>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Point 1 - Kemudahan Perpanjangan Kontrak Sewa Jangka Panjang -->
+        <section id="perpanjangan" class="renewal-section">
+            <div class="container renewal-grid">
+                <div>
+                    <div class="meta-row">
+                        <span class="step-plaque">Kemudahan 01</span>
+                        <span class="gratis-stamp">Praktis Lewat Website</span>
+                    </div>
+                    <h2 class="section-heading">Kemudahan Perpanjangan Kontrak Sewa Jangka Panjang</h2>
+                    <p style="color:var(--text-secondary); margin-bottom:0;">
+                        Penghuni yang sudah merasa nyaman tidak perlu repot mencari kos baru ketika masa sewa mendekati akhir. Lewat informasi kontrak dan notifikasi di website, Anda bisa mengonfirmasi kelanjutan sewa secara praktis.
+                    </p>
+
+                    <ul class="benefit-points">
+                        <li>Konfirmasi perpanjangan kontrak sewa (misalnya per 6 bulan atau 1 tahun) langsung sebelum masa sewa berakhir tanpa harus mengurus berkas ulang dari awal.</li>
+                        <li>Membuka peluang mendapatkan harga sewa lebih hemat dari pemilik kos untuk komitmen masa tinggal jangka panjang.</li>
+                    </ul>
+                </div>
+
+                <div class="renewal-simulator" aria-label="Simulasi konfirmasi perpanjangan kontrak sewa">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+                        <strong style="font-size:0.95rem;">Simulasi Konfirmasi Perpanjangan</strong>
+                        <span class="sim-honest-tag">[CONTOH TAMPILAN]</span>
+                    </div>
+
+                    <div class="duration-selector" role="group" aria-label="Pilih rencana durasi perpanjangan">
+                        <button type="button" id="btnDur6" class="duration-btn" aria-pressed="true">
+                            Perpanjang 6 Bulan
+                        </button>
+                        <button type="button" id="btnDur12" class="duration-btn" aria-pressed="false">
+                            Perpanjang 1 Tahun
+                        </button>
+                    </div>
+
+                    <div class="contract-sheet" aria-live="polite">
+                        <span id="renewalStatusBadge" class="status-chip chip-reminder">Notifikasi: Masa Sewa Mendekati Akhir</span>
+                        <h3 id="renewalTitle" style="font-size:1.15rem; margin-bottom:0.35rem;">Rencana Lanjut Sewa 6 Bulan</h3>
+                        <p id="renewalDesc" style="font-size:0.9rem; color:var(--text-secondary); margin:0;">
+                            Anda tetap menempati kamar saat ini tanpa jeda pindah barang, sekaligus dapat menanyakan penawaran tarif komitmen 6 bulan kepada pemilik kos.
+                        </p>
+                    </div>
+
+                    <button type="button" id="confirmRenewalSimBtn" class="btn btn-courtyard btn-full">
+                        Simulasikan Konfirmasi Perpanjangan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Point 2 - Kemudahan Pindah atau Naik Tipe Kamar yang Tersedia -->
+        <section id="pindah-kamar" class="upgrade-section">
+            <div class="container">
+                <div style="max-width:68ch;">
+                    <div class="meta-row">
+                        <span class="step-plaque">Kemudahan 02</span>
+                        <span class="gratis-stamp">Tanpa Administrasi Berbelit</span>
+                    </div>
+                    <h2 class="section-heading">Kemudahan Pindah atau Naik Tipe Kamar yang Tersedia</h2>
+                    <p style="color:var(--text-secondary); margin-bottom:0;">
+                        Seiring berjalannya waktu, kebutuhan tempat tinggal Anda bisa ikut berubah, misalnya saat ingin pindah ke kamar yang lebih luas atau berfasilitas lebih lengkap. Melalui katalog dan status ketersediaan kamar di website, Anda dapat memantau kamar kosong di kos yang sama dan mengajukan perpindahan secara resmi.
+                    </p>
+                </div>
+
+                <!-- Interactive Room Upgrade Catalog with Full UI States (R-27) -->
+                <div class="catalog-board" aria-label="Simulasi pemantauan tipe kamar tersedia di kos yang sama">
+                    <div class="catalog-board-top">
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                            <strong style="font-size:0.95rem;">Katalog Kamar di Kos yang Sama</strong>
+                            <span class="sim-honest-tag">[CONTOH SIMULASI]</span>
+                        </div>
+
+                        <div class="state-bar" role="group" aria-label="Status tampilan katalog kamar">
+                            <button type="button" class="state-chip" data-catalog-state="ready" aria-pressed="true">Kamar Tersedia</button>
+                            <button type="button" class="state-chip" data-catalog-state="empty" aria-pressed="false">Semua Penuh</button>
+                            <button type="button" class="state-chip" data-catalog-state="loading" aria-pressed="false">Memuat</button>
+                            <button type="button" class="state-chip" data-catalog-state="error" aria-pressed="false">Gangguan</button>
+                        </div>
+                    </div>
+
+                    <div class="catalog-board-body">
+                        <div id="catalogStateNotice" style="display:none;" aria-live="polite"></div>
+
+                        <div id="catalogInteractiveWrap">
+                            <div class="room-tabs" role="tablist" aria-label="Pilih tipe kamar di kos yang sama">
+                                <button
+                                    type="button"
+                                    class="room-tab"
+                                    role="tab"
+                                    id="tabKamarLuas"
+                                    aria-selected="true"
+                                    aria-controls="panelKamarLuas"
+                                    tabindex="0"
+                                >
+                                    Tipe Lebih Luas (Tersedia)
+                                </button>
+                                <button
+                                    type="button"
+                                    class="room-tab"
+                                    role="tab"
+                                    id="tabKamarLengkap"
+                                    aria-selected="false"
+                                    aria-controls="panelKamarLengkap"
+                                    tabindex="-1"
+                                >
+                                    Tipe Fasilitas Lengkap (Tersedia)
+                                </button>
+                                <button
+                                    type="button"
+                                    class="room-tab"
+                                    role="tab"
+                                    id="tabKamarSaatIni"
+                                    aria-selected="false"
+                                    aria-controls="panelKamarSaatIni"
+                                    tabindex="-1"
+                                >
+                                    Kamar Anda Saat Ini
+                                </button>
+                            </div>
+
+                            <div id="panelKamarLuas" class="room-panel" role="tabpanel" aria-labelledby="tabKamarLuas">
+                                <div class="room-detail-card">
+                                    <div>
+                                        <span class="gratis-stamp" style="margin-bottom:0.5rem;">Status: Kosong &amp; Siap Pindah</span>
+                                        <h3 style="font-size:1.2rem; margin-bottom:0.35rem;">Kamar Tipe Lebih Luas di Gedung yang Sama</h3>
+                                        <p style="font-size:0.92rem; color:var(--text-secondary); margin:0;">
+                                            Cocok apabila Anda membutuhkan ruang belajar atau ruang kerja tambahan. Data diri Anda sudah tercatat sebagai penghuni aktif, sehingga pengajuan pindah kamar berlangsung resmi tanpa registrasi dari nol.
+                                        </p>
+                                    </div>
+                                    <button type="button" class="btn btn-primary btn-pick-upgrade" data-pick-plan="Pindah ke Tipe Kamar Lebih Luas">
+                                        Pilih untuk Pengajuan Pindah
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="panelKamarLengkap" class="room-panel" role="tabpanel" aria-labelledby="tabKamarLengkap" hidden>
+                                <div class="room-detail-card">
+                                    <div>
+                                        <span class="gratis-stamp" style="margin-bottom:0.5rem;">Status: Kosong &amp; Siap Pindah</span>
+                                        <h3 style="font-size:1.2rem; margin-bottom:0.35rem;">Kamar Berfasilitas Lebih Lengkap</h3>
+                                        <p style="font-size:0.92rem; color:var(--text-secondary); margin:0;">
+                                            Pilihan tepat bila Anda ingin meningkatkan kenyamanan fasilitas harian tanpa harus pindah alamat kos atau beradaptasi ulang di lingkungan baru.
+                                        </p>
+                                    </div>
+                                    <button type="button" class="btn btn-primary btn-pick-upgrade" data-pick-plan="Naik ke Tipe Kamar Berfasilitas Lengkap">
+                                        Pilih untuk Pengajuan Pindah
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="panelKamarSaatIni" class="room-panel" role="tabpanel" aria-labelledby="tabKamarSaatIni" hidden>
+                                <div class="room-detail-card">
+                                    <div>
+                                        <span class="step-plaque" style="margin-bottom:0.5rem;">Status: Sedang Anda Tempati</span>
+                                        <h3 style="font-size:1.2rem; margin-bottom:0.35rem;">Tetap Nyaman di Kamar Sekarang</h3>
+                                        <p style="font-size:0.92rem; color:var(--text-secondary); margin:0;">
+                                            Jika kamar sekarang sudah paling pas, Anda cukup melanjutkan kontrak sewa jangka panjang tanpa perlu pindah unit.
+                                        </p>
+                                    </div>
+                                    <a href="#perpanjangan" class="btn btn-secondary">
+                                        Lihat Opsi Perpanjang Sewa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Point 3 - Program Ajak Teman (Referral Penghuni) -->
+        <section id="ajak-teman" class="referral-section">
+            <div class="container">
+                <div style="max-width:66ch;">
+                    <div class="meta-row">
+                        <span class="step-plaque">Kemudahan 03</span>
+                        <span class="gratis-stamp">Rekomendasi Antarpenghuni</span>
+                    </div>
+                    <h2 class="section-heading">Program Ajak Teman Kuliah atau Rekan Kerja</h2>
+                    <p style="color:var(--text-secondary); margin-bottom:0;">
+                        Merasa cocok dengan keteraturan kos tempat Anda tinggal? Bagikan informasi kos dari website kepada teman dekat dan dapatkan apresiasi dari pemilik kos saat rekomendasi Anda menghasilkan penghuni baru.
+                    </p>
+                </div>
+
+                <div class="referral-flow">
+                    <article class="referral-stage">
+                        <span class="stage-label">Alasan Nyaman Mengajak</span>
+                        <h3>Pengelolaan kos sudah tertib</h3>
+                        <p>Penghuni aktif merasa tenang mengajak teman karena tagihan teratur, kontrak digital jelas, dan keluhan ditanggapi dengan cepat.</p>
+                    </article>
+
+                    <article class="referral-stage">
+                        <span class="stage-label">Cara Membagikan</span>
+                        <h3>Kirim info kos dari website</h3>
+                        <p>Bagikan informasi ketersediaan kamar dan aturan kos di website secara praktis kepada teman kuliah maupun rekan kerja yang sedang mencari kos.</p>
+                    </article>
+
+                    <article class="referral-stage referral-stage-highlight">
+                        <span class="stage-label">Apresiasi Pemilik Kos</span>
+                        <h3>Peluang potongan sewa berikutnya</h3>
+                        <p>Pemilik kos dapat memberikan apresiasi khusus, seperti potongan biaya sewa bulan berikutnya, setiap kali rekomendasi menghasilkan penghuni baru.</p>
+                    </article>
+                </div>
+
+                <div class="share-box">
+                    <div>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                            <strong style="font-size:0.95rem;">Contoh Pesan Ajakan untuk Teman</strong>
+                            <span class="sim-honest-tag">[SIAP SALIN]</span>
+                        </div>
+                        <p id="referralSampleMsg" class="share-sample-text">Halo! Kalau kamu lagi cari kos yang tagihannya rapi, pakai kontrak digital jelas, dan cepat tanggap kalau ada keluhan fasilitas, masih ada kamar tersedia di kos tempatku tinggal sekarang. Kabari aku ya kalau mau cek info kamarnya di website KosinAja.</p>
+                    </div>
+                    <div>
+                        <button type="button" id="copyReferralBtn" class="btn btn-secondary btn-full">
+                            Salin Pesan Ajakan Teman
+                        </button>
+                        <p id="copyReferralStatus" role="status" aria-live="polite" style="font-size:0.82rem; color:var(--brand-green); font-weight:600; margin:0.5rem 0 0; text-align:center;"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Point 4 & Penutup - Kepastian Layanan & Komitmen 100% Gratis -->
+        <section id="kepastian-layanan" class="certainty-section">
+            <div class="container certainty-layout">
+                <div>
+                    <div class="meta-row">
+                        <span class="step-plaque">Kemudahan 04</span>
+                        <span class="gratis-stamp">Alasan Betah Lebih Lama</span>
+                    </div>
+                    <h2 class="section-heading">Kepastian Layanan Selama Masa Tinggal</h2>
+                    <p style="color:var(--text-secondary);">
+                        Kenyamanan dan kepastian pelayanan sehari-hari membuat penghuni merasa dihargai, sehingga tidak ragu bertahan lebih lama di kos yang sama.
+                    </p>
+
+                    <div class="certainty-ledger">
+                        <article class="certainty-row">
+                            <span class="certainty-num tabular" aria-hidden="true">01</span>
+                            <div>
+                                <h3>Pencatatan riwayat pembayaran tepat</h3>
+                                <p>Setiap pembayaran sewa yang telah diverifikasi tersimpan rapi di akun Anda sehingga bebas salah catat atau bukti terselip.</p>
+                            </div>
+                        </article>
+
+                        <article class="certainty-row">
+                            <span class="certainty-num tabular" aria-hidden="true">02</span>
+                            <div>
+                                <h3>Pengingat tagihan sebelum jatuh tempo</h3>
+                                <p>Notifikasi pengingat membantu Anda menyiapkan pembayaran tepat waktu dengan tenang tanpa kejutan mendadak.</p>
+                            </div>
+                        </article>
+
+                        <article class="certainty-row">
+                            <span class="certainty-num tabular" aria-hidden="true">03</span>
+                            <div>
+                                <h3>Kepastian tindak lanjut laporan kerusakan</h3>
+                                <p>Setiap laporan kendala fasilitas tercatat transparan hingga ditindaklanjuti, menjaga kenyamanan kamar Anda setiap hari.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <aside class="closing-commitment" aria-label="Komitmen akses gratis bagi penghuni">
+                    <span class="section-kicker" style="display:block;">Komitmen Jangka Panjang</span>
+                    <span class="closing-big-badge tabular">100% Gratis</span>
+                    <h3 style="font-size:1.3rem; margin-bottom:0.6rem;">Tanpa Biaya Tambahan di Luar Sewa Kamar</h3>
+                    <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1.25rem;">
+                        Seluruh kemudahan pada tahap perpanjangan sewa, peningkatan tipe kamar, hingga rekomendasi antarpenghuni tetap Anda nikmati 100% gratis di website. Anda cukup membayar sewa kamar seperti biasa, sementara lingkungan kos terjaga stabil, tertib, dan nyaman dihuni.
+                    </p>
+                    <a href="#rencana-hunian" class="btn btn-courtyard btn-full">
+                        Lanjut Susun Pengajuan Anda
+                    </a>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Interactive Tenant Request Composer -->
+        <section id="rencana-hunian" class="composer-section">
+            <div class="container">
+                <div style="max-width:64ch;">
+                    <p class="section-kicker">Konfirmasi Praktis Penghuni Aktif</p>
+                    <h2 class="section-heading">Sampaikan Rencana Perpanjangan, Pindah Kamar, atau Rekomendasi Teman</h2>
+                    <p style="color:var(--text-secondary); margin-bottom:0;">
+                        Pilih keperluan Anda dan isi keterangan singkat di bawah ini untuk menyusun format pesan rapi ke WhatsApp pengelola atau layanan KosinAja.
+                    </p>
+                </div>
+
+                <div class="composer-grid">
+                    <form id="tenantComposerForm" class="composer-form-card" novalidate>
+                        <fieldset class="purpose-fieldset">
+                            <legend>Pilih Keperluan Anda</legend>
+                            <div class="purpose-options">
+                                <label class="purpose-radio-card is-selected">
+                                    <input type="radio" name="keperluanPenghuni" value="Perpanjangan Kontrak Sewa (6 Bulan / 1 Tahun)" checked>
+                                    <span>Konfirmasi Perpanjangan Kontrak Sewa</span>
+                                </label>
+                                <label class="purpose-radio-card">
+                                    <input type="radio" name="keperluanPenghuni" value="Pindah atau Naik Tipe Kamar di Kos yang Sama">
+                                    <span>Ajukan Pindah / Naik Tipe Kamar</span>
+                                </label>
+                                <label class="purpose-radio-card">
+                                    <input type="radio" name="keperluanPenghuni" value="Rekomendasi Teman Kuliah / Rekan Kerja (Referral)">
+                                    <span>Daftarkan Rekomendasi Teman (Referral)</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field-group">
+                            <label class="field-label" for="inputNamaPenghuni">Nama Penghuni</label>
+                            <input
+                                type="text"
+                                id="inputNamaPenghuni"
+                                placeholder="Contoh: Rina Maharani"
+                                autocomplete="name"
+                            >
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="inputKamarKos">Nomor Kamar / Nama Kos Saat Ini</label>
+                            <input
+                                type="text"
+                                id="inputKamarKos"
+                                placeholder="Contoh: Kamar 104, Kos Melati"
+                            >
+                        </div>
+
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label" for="inputCatatanRencana">Rincian Singkat (Durasi, Tipe Kamar Tujuan, atau Nama Teman)</label>
+                            <input
+                                type="text"
+                                id="inputCatatanRencana"
+                                placeholder="Contoh: Ingin perpanjang 1 tahun mulai bulan depan"
+                            >
+                        </div>
+                    </form>
+
+                    <div class="composer-preview-card" aria-live="polite">
+                        <div class="preview-head">
+                            <h3 style="font-size:1.2rem; margin-bottom:0.25rem;">Pratinjau Pesan Pengajuan</h3>
+                            <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">
+                                Pesan otomatis diperbarui sesuai isian Anda dan siap dikirim.
+                            </p>
+                        </div>
+
+                        <div class="preview-body">
+                            <div id="waMessagePreview" class="message-preview-box"></div>
+
+                            <a
+                                id="waSendTenantBtn"
+                                href="https://wa.me/6285871444639"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary btn-full"
+                            >
+                                Kirim Konfirmasi via WhatsApp
+                            </a>
+
+                            <p style="font-size:0.82rem; color:var(--text-secondary); margin:0.75rem 0 0; text-align:center;">
+                                Akses layanan website <strong>100% gratis</strong> bagi penghuni · WhatsApp: <strong class="tabular">0858-7144-4639</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="#beranda" class="wordmark" style="padding-left:0;">KosinAja</a>
+                <p style="font-size:0.86rem; color:var(--text-secondary); margin:0.15rem 0 0;">
+                    Program Perpanjangan Sewa, Peningkatan Kenyamanan, &amp; Rekomendasi Penghuni Kos (100% Gratis Akses Website).
+                </p>
+            </div>
+
+            <nav class="footer-links" aria-label="Navigasi kaki halaman">
+                <a href="#perpanjangan">Perpanjang Sewa</a>
+                <a href="#pindah-kamar">Pindah Kamar</a>
+                <a href="#ajak-teman">Ajak Teman</a>
+                <a href="#kepastian-layanan">Kepastian Layanan</a>
+                <a href="#rencana-hunian">Ajukan Rencana</a>
+                <a
+                    href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20penghuni%20kos%20aktif%20dan%20ingin%20bertanya%20tentang%20layanan%20penghuni."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="tabular"
+                >
+                    WhatsApp: 085871444639
+                </a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const WA_NUMBER = "6285871444639";
+            const htmlEl = document.documentElement;
+
+            // 1. Theme toggle (Siang / Malam) synced with localStorage across KosinAja pages
+            const themeToggle = document.getElementById("themeToggle");
+            const themeLabel = document.getElementById("themeLabel");
+            const iconSun = document.getElementById("themeIconSun");
+            const iconMoon = document.getElementById("themeIconMoon");
+
+            function applyTheme(mode) {
+                htmlEl.setAttribute("data-theme", mode);
+                const isDark = mode === "dark";
+                themeToggle.setAttribute("aria-pressed", String(isDark));
+                themeToggle.setAttribute("aria-label", isDark ? "Ubah ke mode siang" : "Ubah ke mode malam");
+                themeLabel.textContent = isDark ? "Siang" : "Malam";
+                iconSun.style.display = isDark ? "inline" : "none";
+                iconMoon.style.display = isDark ? "none" : "inline";
+                try {
+                    localStorage.setItem("kosinaja-theme", mode);
+                } catch (_) {}
+            }
+
+            try {
+                const savedTheme = localStorage.getItem("kosinaja-theme");
+                if (savedTheme === "dark" || savedTheme === "light") {
+                    applyTheme(savedTheme);
+                }
+            } catch (_) {}
+
+            themeToggle.addEventListener("click", function () {
+                const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                applyTheme(next);
+            });
+
+            // 2. Mobile navigation sheet with Escape close & focus restoration
+            const menuToggleBtn = document.getElementById("menuToggleBtn");
+            const menuMobile = document.getElementById("menuMobile");
+
+            function closeMobileMenu(returnFocus) {
+                if (!menuMobile.classList.contains("is-open")) return;
+                menuMobile.classList.remove("is-open");
+                menuToggleBtn.setAttribute("aria-expanded", "false");
+                if (returnFocus) menuToggleBtn.focus();
+            }
+
+            menuToggleBtn.addEventListener("click", function () {
+                const isOpen = menuMobile.classList.toggle("is-open");
+                menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.querySelectorAll(".mobile-nav-item").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    closeMobileMenu(false);
+                });
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeMobileMenu(true);
+                }
+            });
+
+            // 3. Contract Renewal Simulator (6 Bulan vs 1 Tahun + Confirm toggle)
+            const btnDur6 = document.getElementById("btnDur6");
+            const btnDur12 = document.getElementById("btnDur12");
+            const renewalStatusBadge = document.getElementById("renewalStatusBadge");
+            const renewalTitle = document.getElementById("renewalTitle");
+            const renewalDesc = document.getElementById("renewalDesc");
+            const confirmRenewalSimBtn = document.getElementById("confirmRenewalSimBtn");
+            let selectedMonths = 6;
+            let renewalConfirmed = false;
+
+            function renderRenewalSim() {
+                const periodLabel = selectedMonths === 6 ? "6 Bulan" : "1 Tahun";
+                btnDur6.setAttribute("aria-pressed", String(selectedMonths === 6));
+                btnDur12.setAttribute("aria-pressed", String(selectedMonths === 12));
+
+                if (renewalConfirmed) {
+                    renewalStatusBadge.className = "status-chip chip-confirmed";
+                    renewalStatusBadge.textContent = "Terkonfirmasi: Pengajuan Lanjut " + periodLabel;
+                    renewalTitle.textContent = "Konfirmasi Perpanjangan " + periodLabel + " Tercatat";
+                    renewalDesc.textContent =
+                        "Notifikasi perpanjangan kontrak " + periodLabel + " diteruskan ke pemilik kos secara praktis tanpa perlu mencari kos baru.";
+                    confirmRenewalSimBtn.textContent = "Ulangi Simulasi Notifikasi";
+                } else {
+                    renewalStatusBadge.className = "status-chip chip-reminder";
+                    renewalStatusBadge.textContent = "Notifikasi: Masa Sewa Mendekati Akhir";
+                    renewalTitle.textContent = "Rencana Lanjut Sewa " + periodLabel;
+                    renewalDesc.textContent =
+                        selectedMonths === 6
+                            ? "Anda tetap menempati kamar saat ini tanpa jeda pindah barang, sekaligus dapat menanyakan penawaran tarif komitmen 6 bulan kepada pemilik kos."
+                            : "Komitmen sewa 1 tahun memberi ketenangan tempat tinggal jangka panjang dan membuka peluang harga sewa lebih hemat dari pemilik kos.";
+                    confirmRenewalSimBtn.textContent = "Simulasikan Konfirmasi Perpanjangan";
+                }
+            }
+
+            btnDur6.addEventListener("click", function () {
+                selectedMonths = 6;
+                renewalConfirmed = false;
+                renderRenewalSim();
+            });
+
+            btnDur12.addEventListener("click", function () {
+                selectedMonths = 12;
+                renewalConfirmed = false;
+                renderRenewalSim();
+            });
+
+            confirmRenewalSimBtn.addEventListener("click", function () {
+                renewalConfirmed = !renewalConfirmed;
+                renderRenewalSim();
+            });
+
+            // 4. Same-Building Room Catalog ARIA Tabs + UI States (Ready, Empty, Loading, Error)
+            const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+            const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+            function activateTab(targetTab, moveFocus) {
+                tabs.forEach(function (tab) {
+                    const selected = tab === targetTab;
+                    tab.setAttribute("aria-selected", String(selected));
+                    tab.setAttribute("tabindex", selected ? "0" : "-1");
+                });
+                panels.forEach(function (panel) {
+                    panel.hidden = panel.id !== targetTab.getAttribute("aria-controls");
+                });
+                if (moveFocus) targetTab.focus();
+            }
+
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener("click", function () {
+                    activateTab(tab, false);
+                });
+                tab.addEventListener("keydown", function (e) {
+                    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                        e.preventDefault();
+                        activateTab(tabs[(index + 1) % tabs.length], true);
+                    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+                    }
+                });
+            });
+
+            const stateChips = Array.from(document.querySelectorAll("[data-catalog-state]"));
+            const catalogNotice = document.getElementById("catalogStateNotice");
+            const catalogWrap = document.getElementById("catalogInteractiveWrap");
+
+            function setCatalogState(state) {
+                stateChips.forEach(function (chip) {
+                    chip.setAttribute("aria-pressed", String(chip.getAttribute("data-catalog-state") === state));
+                });
+
+                if (state === "ready") {
+                    catalogNotice.style.display = "none";
+                    catalogNotice.innerHTML = "";
+                    catalogWrap.style.display = "block";
+                    return;
+                }
+
+                catalogWrap.style.display = "none";
+                catalogNotice.style.display = "block";
+
+                if (state === "empty") {
+                    catalogNotice.innerHTML =
+                        '<div class="ui-state-panel">' +
+                        '<h3>Belum Ada Kamar Kosong Lain di Gedung Ini</h3>' +
+                        '<p>Seluruh tipe kamar lain sedang terisi penuh. Anda dapat memantau kembali katalog website sewaktu-waktu atau menyampaikan minat pindah tipe kamar lebih dulu kepada pemilik kos.</p>' +
+                        '<button type="button" id="restoreCatalogEmptyBtn" class="btn btn-courtyard">Tampilkan Contoh Kamar Tersedia</button>' +
+                        '</div>';
+                    document.getElementById("restoreCatalogEmptyBtn").addEventListener("click", function () {
+                        setCatalogState("ready");
+                    });
+                } else if (state === "loading") {
+                    catalogNotice.innerHTML =
+                        '<div class="ui-state-panel">' +
+                        '<h3>Sedang Memeriksa Ketersediaan Kamar...</h3>' +
+                        '<p>Memuat daftar tipe kamar kosong beserta rincian fasilitas terbaru di kos Anda.</p>' +
+                        '<button type="button" id="finishCatalogLoadBtn" class="btn btn-secondary">Tampilkan Katalog Sekarang</button>' +
+                        '</div>';
+                    document.getElementById("finishCatalogLoadBtn").addEventListener("click", function () {
+                        setCatalogState("ready");
+                    });
+                } else if (state === "error") {
+                    catalogNotice.innerHTML =
+                        '<div class="ui-state-panel" style="border-color:var(--status-err-text);">' +
+                        '<h3>Tidak Dapat Memuat Status Kamar Saat Ini</h3>' +
+                        '<p>Koneksi terputus saat mengambil data ketersediaan kamar. Periksa jaringan internet Anda lalu muat ulang katalog.</p>' +
+                        '<button type="button" id="retryCatalogBtn" class="btn btn-primary">Muat Ulang Katalog Kamar</button>' +
+                        '</div>';
+                    document.getElementById("retryCatalogBtn").addEventListener("click", function () {
+                        setCatalogState("ready");
+                    });
+                }
+            }
+
+            stateChips.forEach(function (chip) {
+                chip.addEventListener("click", function () {
+                    setCatalogState(chip.getAttribute("data-catalog-state"));
+                });
+            });
+
+            // 5. Copy Referral Sample Message Button
+            const copyReferralBtn = document.getElementById("copyReferralBtn");
+            const copyReferralStatus = document.getElementById("copyReferralStatus");
+            const referralSampleMsg = document.getElementById("referralSampleMsg");
+
+            copyReferralBtn.addEventListener("click", function () {
+                const textToCopy = referralSampleMsg.textContent.trim();
+                if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(textToCopy).then(function () {
+                        copyReferralStatus.textContent = "Pesan ajakan berhasil disalin, siap dikirim ke teman.";
+                    }).catch(function () {
+                        copyReferralStatus.textContent = "Silakan blok dan salin teks contoh di samping secara langsung.";
+                    });
+                } else {
+                    copyReferralStatus.textContent = "Pesan siap disalin untuk dibagikan ke teman kuliah atau kerja.";
+                }
+            });
+
+            // 6. Interactive Tenant Stay Plan Composer + Room Upgrade Quick-Fill
+            const purposeRadios = Array.from(document.querySelectorAll('input[name="keperluanPenghuni"]'));
+            const inputNama = document.getElementById("inputNamaPenghuni");
+            const inputKamar = document.getElementById("inputKamarKos");
+            const inputCatatan = document.getElementById("inputCatatanRencana");
+            const waMessagePreview = document.getElementById("waMessagePreview");
+            const waSendTenantBtn = document.getElementById("waSendTenantBtn");
+            const tenantForm = document.getElementById("tenantComposerForm");
+
+            function updateTenantPreview() {
+                let selectedPurpose = "Perpanjangan Kontrak Sewa (6 Bulan / 1 Tahun)";
+                purposeRadios.forEach(function (radio) {
+                    const card = radio.closest(".purpose-radio-card");
+                    if (card) card.classList.toggle("is-selected", radio.checked);
+                    if (radio.checked) selectedPurpose = radio.value;
+                });
+
+                const nama = inputNama.value.trim() || "[Nama Penghuni]";
+                const kamar = inputKamar.value.trim() || "[Nomor Kamar / Nama Kos]";
+                const catatan = inputCatatan.value.trim() || "Mohon informasi langkah konfirmasi selanjutnya melalui website.";
+
+                const msg =
+                    "Halo Pengelola Kos / Tim KosinAja,\n" +
+                    "Saya penghuni aktif ingin mengajukan:\n" +
+                    "- Keperluan: " + selectedPurpose + "\n" +
+                    "- Nama: " + nama + "\n" +
+                    "- Kamar/Kos: " + kamar + "\n" +
+                    "- Keterangan: " + catatan;
+
+                waMessagePreview.textContent = msg;
+                waSendTenantBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+            }
+
+            purposeRadios.forEach(function (radio) {
+                radio.addEventListener("change", updateTenantPreview);
+            });
+            [inputNama, inputKamar, inputCatatan].forEach(function (inp) {
+                inp.addEventListener("input", updateTenantPreview);
+            });
+            tenantForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                updateTenantPreview();
+            });
+
+            document.querySelectorAll(".btn-pick-upgrade").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const planText = btn.getAttribute("data-pick-plan");
+                    const upgradeRadio = purposeRadios[1];
+                    if (upgradeRadio) upgradeRadio.checked = true;
+                    inputCatatan.value = planText;
+                    updateTenantPreview();
+                    const targetSec = document.getElementById("rencana-hunian");
+                    if (targetSec && targetSec.scrollIntoView) {
+                        targetSec.scrollIntoView({ behavior: "smooth" });
+                    }
+                });
+            });
+
+            renderRenewalSim();
+            updateTenantPreview();
+        })();
+    </script>
+</body>
+</html>
